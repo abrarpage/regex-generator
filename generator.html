@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OtomaX Regex Generator</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;--text:#e8edf7;--muted:#9aa8bf;--gold:#f5c451;--green:#55d6a3;--red:#ff7272;--blue:#83b7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#182746 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffe08a,#c48a20);display:grid;place-items:center;color:#161616;font-weight:900;font-size:19px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.top h1{font-size:24px;margin:2px 0 0;letter-spacing:-.04em}.doc{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:9px 13px;border-radius:10px}.doc:hover{border-color:var(--gold);color:var(--text)}
+.intro{margin-bottom:24px;color:var(--muted);max-width:720px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(180deg,rgba(24,35,58,.96),rgba(18,26,45,.98));border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0;box-shadow:0 14px 38px #0002}.panel h2{font-size:15px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 17px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.btn,select,input,textarea{font:inherit}.btn{border:1px solid var(--line);background:#202d46;color:var(--text);padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:650}.btn:hover{border-color:var(--gold)}.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717}.btn.danger{color:#ff9292}.btn.small{padding:6px 9px;font-size:12px}
+.segment{display:grid;grid-template-columns:105px minmax(90px,1fr) minmax(90px,1fr) 32px;gap:8px;align-items:center;padding:10px;background:#0f1729;border:1px solid #26344e;border-radius:11px;margin:8px 0}.segment select,.segment input,.field input,.field select,textarea{width:100%;background:#0a1222;border:1px solid #31415e;color:var(--text);border-radius:8px;padding:9px;min-width:0;outline:none}.segment select:focus,.segment input:focus,.field input:focus,textarea:focus{border-color:var(--gold)}.segment .remove{border:0;background:transparent;color:#8fa0bb;cursor:pointer;font-size:18px}.segment .remove:hover{color:var(--red)}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label,.mini-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.code{background:#080e1b;border:1px solid #273650;border-radius:10px;padding:13px;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#b7d5ff;min-height:70px}.code .placeholder{color:#66758f}.output-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.status{font-size:12px;color:var(--muted)}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.testbox{min-height:150px;resize:vertical}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.result{background:#0e1728;border:1px solid #263650;border-radius:9px;padding:9px;min-width:0}.result b{display:block;font-size:11px;color:var(--gold);margin-bottom:3px}.result span{overflow-wrap:anywhere;font-family:ui-monospace,monospace}.presets{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 16px}.hint{color:var(--muted);font-size:12px;margin-top:12px}.full{grid-column:1/-1}.footer{color:#74839c;font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.top{align-items:flex-start}.segment{grid-template-columns:95px minmax(70px,1fr) minmax(70px,1fr) 28px}}@media(max-width:520px){.wrap{padding:22px 13px}.top h1{font-size:20px}.doc{font-size:11px;padding:8px}.segment{grid-template-columns:1fr 1fr 28px}.segment .kind{grid-column:1/-1}.segment .remove{grid-column:3;grid-row:1}.two{grid-template-columns:1fr}.results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">R</div><div><div class="eyebrow">Developer utility</div><h1>OtomaX Regex Generator</h1></div></div><a class="doc" href="https://www.otomax-software.com/kb/regex/" target="_blank" rel="noreferrer">Dokumentasi OtomaX ↗</a></header>
+<p class="intro">Susun pola Regex dengan segment visual, uji langsung menggunakan reply supplier, lalu salin pattern dan parameter hasil tangkapan untuk konfigurasi balasan OtomaX.</p>
+<div class="layout">
+<section class="panel">
+<h2>1. Regex Builder</h2><p class="sub">Tambahkan bagian yang ingin diabaikan, teks tetap, atau parameter yang ingin ditangkap.</p>
+<div class="presets"><button class="btn small" data-preset="sn">Template SN</button><button class="btn small" data-preset="pln">Template Token PLN</button><button class="btn small" data-preset="reset">Kosongkan</button></div>
+<div class="toolbar"><button class="btn" id="addCapture">＋ Capture group</button><button class="btn" id="addLiteral">＋ Teks tetap</button><button class="btn" id="addIgnore">＋ Abaikan teks</button></div>
+<div id="segments"></div>
+<div class="field" style="margin-top:15px"><label>Regex yang dihasilkan</label><div class="output-head"><span class="status" id="regexStatus">Live preview</span><button class="btn primary small" id="copyRegex">Salin Regex</button></div><div class="code" id="regexOutput"></div></div>
+<p class="hint">Catatan: builder menggunakan named group .NET yang didukung OtomaX: <code>(?&lt;sn&gt;...)</code>. Teks literal akan di-escape otomatis.</p>
+</section>
+<section class="panel">
+<h2>2. Regex Tester</h2><p class="sub">Masukkan contoh balasan dari supplier. Hasil capture akan ditampilkan di bawah.</p>
+<div class="field"><label>Contoh reply supplier</label><textarea id="sample" class="testbox" placeholder="Tempel reply supplier di sini..."></textarea></div>
+<div class="output-head"><button class="btn primary" id="testRegex">Uji Regex</button><span id="testStatus" class="status">Menunggu input</span></div>
+<div id="testResults"><div class="code"><span class="placeholder">Parameter yang berhasil ditangkap akan muncul di sini.</span></div></div>
+<div class="field" style="margin-top:18px"><label>Format SN / balasan reseller (opsional)</label><input id="snFormat" placeholder="Contoh: [sn]/[nama]/[tujuan]"></div>
+<div class="output-head"><span class="mini-label">Preview hasil format</span><button class="btn small" id="copyFormat">Salin format</button></div><div id="formatOutput" class="code"><span class="placeholder">Isi setelah Regex berhasil diuji.</span></div>
+</section>
+<section class="panel full">
+<h2>Referensi singkat pola</h2><p class="sub">Token yang sering dipakai saat menyusun Regex OtomaX.</p>
+<div class="two">
+<div><div class="code">\d+       satu atau lebih angka
+\D+       satu atau lebih karakter non-angka
+\S+       satu atau lebih karakter non-spasi
+.*        karakter apa pun, termasuk kosong
+.+        karakter apa pun, minimal satu
+.{4,12}   panjang karakter 4 sampai 12</div></div>
+<div><div class="code">(?&lt;sn&gt;\S+)       tangkap nilai dengan nama sn
+\.                titik literal
+\s+               satu atau lebih spasi
+[,\d]+            angka dan koma
+[.\d]+            angka dan titik
+.*TOKEN:          lewati sampai teks TOKEN:</div></div>
+</div>
+<p class="hint">Perbedaan penting: dokumentasi OtomaX menjelaskan sintaks Regex yang digunakan pada aplikasi. Hasil di browser ini diuji dengan engine JavaScript yang kompatibel untuk pola dasar dan named group; selalu lakukan pengujian akhir pada fitur pengujian jawaban OtomaX sebelum diterapkan.</p>
+</section>
+</div>
+<div class="footer">OtomaX Regex Generator · Client-side tool · Data tidak dikirim ke server</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let segments=[];
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function cap(name,pattern){return {kind:'Capture',name,pattern}}
+function lit(value){return {kind:'Literal',value}}
+function ign(pattern){return {kind:'Ignore',pattern}}
+function setPreset(which){
+ if(which==='sn') segments=[ign('.*?'),lit('SN:'),cap('sn','\\S+')];
+ else if(which==='pln') segments=[ign('\\D*'),cap('nom','\\d+'),lit(' KE '),cap('tujuan','\\d+'),ign('.*?SN='),cap('tkn','\\S{24}'),lit('/'),cap('an','\\D+'),lit('/'),cap('tarif','\\S{2}'),lit('/'),cap('daya','\\d+'),lit('VA/'),cap('kwh','\\S{4,5}')];
+ else segments=[];
+ render();
+}
+function render(){
+ const root=$('#segments');root.innerHTML='';
+ segments.forEach((s,i)=>{
+  const row=document.createElement('div');row.className='segment';
+  const kind=document.createElement('select');kind.className='kind';['Capture','Literal','Ignore'].forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v==='Capture'?'Tangkap parameter':v==='Literal'?'Teks tetap':'Abaikan pola';kind.append(o)});kind.value=s.kind;
+  const first=document.createElement('input'),second=document.createElement('input');
+  if(s.kind==='Capture'){first.placeholder='Nama parameter';first.value=s.name||'';second.placeholder='Pola, contoh: \\d+';second.value=s.pattern||''}
+  else if(s.kind==='Literal'){first.placeholder='Teks yang harus cocok';first.value=s.value||'';second.placeholder='Teks literal';second.value=s.value||'';second.style.display='none'}
+  else {first.placeholder='Pola yang diabaikan';first.value=s.pattern||'';second.style.display='none'}
+  kind.addEventListener('change',()=>{let next={kind:kind.value};if(next.kind==='Capture'){next.name='field';next.pattern='\\S+'}if(next.kind==='Literal')next.value='';if(next.kind==='Ignore')next.pattern='.*?';segments[i]=next;render()});
+  first.addEventListener('input',()=>{if(s.kind==='Capture')s.name=first.value;else if(s.kind==='Literal')s.value=first.value;else s.pattern=first.value;update()});
+  second.addEventListener('input',()=>{s.pattern=second.value;update()});
+  const del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Hapus segment';del.onclick=()=>{segments.splice(i,1);render()};
+  row.append(kind,first,second,del);root.append(row);
+ });
+ update();
+}
+function build(){
+ return segments.map(s=>{
+  if(s.kind==='Capture'){const n=(s.name||'').trim();if(!/^[A-Za-z_]\w*$/.test(n))throw Error('Nama parameter harus diawali huruf atau underscore dan hanya berisi huruf, angka, underscore.');return `(?<${n}>${s.pattern||'\\\\S+'})`}
+  if(s.kind==='Literal')return esc(s.value||'');
+  return s.pattern||'';
+ }).join('');
+}
+function update(){
+ try{$('#regexOutput').textContent=build()||'(Regex kosong)';$('#regexStatus').textContent='Regex valid secara sintaks';$('#regexStatus').className='status ok'}
+ catch(e){$('#regexOutput').textContent='';$('#regexStatus').textContent=e.message;$('#regexStatus').className='status bad'}
+}
+function test(){
+ const pattern=build(),source=$('#sample').value;
+ try{
+  if(!pattern)throw Error('Buat Regex terlebih dahulu.');
+  const re=new RegExp(pattern);const match=re.exec(source);
+  if(!match){$('#testStatus').textContent='Tidak ada kecocokan';$('#testStatus').className='status bad';$('#testResults').innerHTML='<div class="code">Pattern tidak menemukan kecocokan pada reply ini.</div>';$('#formatOutput').textContent='';return}
+  const groups=match.groups||{};const keys=Object.keys(groups);
+  $('#testStatus').textContent='Match ditemukan';$('#testStatus').className='status ok';
+  $('#testResults').innerHTML='';
+  if(!keys.length){$('#testResults').innerHTML='<div class="code">Match ditemukan, tetapi tidak ada named capture group.</div>'}
+  keys.forEach(k=>{const card=document.createElement('div');card.className='result';const b=document.createElement('b');b.textContent=k;const span=document.createElement('span');span.textContent=groups[k]??'';card.append(b,span);$('#testResults').append(card)});
+  const fmt=$('#snFormat').value;$('#formatOutput').textContent=fmt?fmt.replace(/\[([A-Za-z_]\w*)\]/g,(_,k)=>groups[k]??`[${k}]`):'Isi format SN di atas untuk melihat preview.';
+ }catch(e){$('#testStatus').textContent=e.message;$('#testStatus').className='status bad';$('#testResults').innerHTML='<div class="code">Periksa kembali pola Regex dan nama parameter.</div>'}
+}
+$('#addCapture').onclick=()=>{segments.push(cap('parameter','\\S+'));render()};
+$('#addLiteral').onclick=()=>{segments.push(lit(''));render()};
+$('#addIgnore').onclick=()=>{segments.push(ign('.*?'));render()};
+$('#testRegex').onclick=test;
+$('#sample').addEventListener('input',()=>{if($('#sample').value)test()});
+$('#snFormat').addEventListener('input',test);
+$('#copyRegex').onclick=()=>navigator.clipboard.writeText($('#regexOutput').textContent);
+$('#copyFormat').onclick=()=>navigator.clipboard.writeText($('#snFormat').value);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{setPreset(b.dataset.preset);if(b.dataset.preset==='pln'){$('#sample').value='ISI PLNP20 KE 01105437485, BERHASIL.SAL=500.000,HRG=20.000, SN=5072-7062-9352-4242-4990/WAHYU/R1/900VA/15,6 PLNREF:BFA97F32A7AF4461A730B0C5326ECE8D/RPTOKEN:17.572,00/PPN:0,0/PPJU:828,0/MATERAI:0,0;';$('#snFormat').value='[tkn]/[an]/[tarif]/[daya]VA/[kwh]';test()}});
+setPreset('sn');
+</script>
+</body></html>
