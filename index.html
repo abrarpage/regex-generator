@@ -23,8 +23,8 @@
 <div class="presets"><button class="btn small" data-preset="sn">Template SN</button><button class="btn small" data-preset="pln">Template Token PLN</button><button class="btn small" data-preset="reset">Kosongkan</button></div>
 <div class="toolbar"><button class="btn" id="addCapture">＋ Capture group</button><button class="btn" id="addLiteral">＋ Teks tetap</button><button class="btn" id="addIgnore">＋ Abaikan teks</button></div>
 <div id="segments"></div>
-<div class="field" style="margin-top:15px"><label>Regex yang dihasilkan</label><div class="output-head"><span class="status" id="regexStatus">Live preview</span><button class="btn primary small" id="copyRegex">Salin Regex</button></div><div class="code" id="regexOutput"></div></div>
-<p class="hint">Catatan: builder menggunakan named group .NET yang didukung OtomaX: <code>(?&lt;sn&gt;...)</code>. Teks literal akan di-escape otomatis.</p>
+<div class="field" style="margin-top:15px"><label>Regex yang dihasilkan</label><div class="output-head"><span class="status" id="regexStatus">Live preview</span><button class="btn primary small" id="copyRegex">Salin Regex</button></div><textarea class="code" id="regexOutput" aria-label="Regex yang dihasilkan" spellcheck="false" placeholder="Regex kosong"></textarea></div>
+<p class="hint">Catatan: builder menggunakan named group .NET yang didukung OtomaX: <code>(?&lt;sn&gt;...)</code>. Teks literal akan di-escape otomatis. Perubahan pada builder akan membuat ulang regex dan mengganti edit manual.</p>
 </section>
 <section class="panel">
 <h2>2. Regex Tester</h2><p class="sub">Masukkan contoh balasan dari supplier. Hasil capture akan ditampilkan di bawah.</p>
@@ -92,12 +92,21 @@ function build(){
   return s.pattern||'';
  }).join('');
 }
+function validateRegex(){
+ const pattern=$('#regexOutput').value;
+ try{
+  if(!pattern){$('#regexStatus').textContent='Regex kosong';$('#regexStatus').className='status';return}
+  new RegExp(pattern);
+  $('#regexStatus').textContent='Regex valid secara sintaks JavaScript';$('#regexStatus').className='status ok';
+ }catch(e){$('#regexStatus').textContent=e.message;$('#regexStatus').className='status bad'}
+}
 function update(){
- try{$('#regexOutput').textContent=build()||'(Regex kosong)';$('#regexStatus').textContent='Regex valid secara sintaks';$('#regexStatus').className='status ok'}
- catch(e){$('#regexOutput').textContent='';$('#regexStatus').textContent=e.message;$('#regexStatus').className='status bad'}
+ try{$('#regexOutput').value=build();validateRegex()}
+ catch(e){$('#regexOutput').value='';$('#regexStatus').textContent=e.message;$('#regexStatus').className='status bad'}
+ if($('#sample').value)test();
 }
 function test(){
- const pattern=build(),source=$('#sample').value;
+ const pattern=$('#regexOutput').value,source=$('#sample').value;
  try{
   if(!pattern)throw Error('Buat Regex terlebih dahulu.');
   const re=new RegExp(pattern);const match=re.exec(source);
@@ -108,15 +117,16 @@ function test(){
   if(!keys.length){$('#testResults').innerHTML='<div class="code">Match ditemukan, tetapi tidak ada named capture group.</div>'}
   keys.forEach(k=>{const card=document.createElement('div');card.className='result';const b=document.createElement('b');b.textContent=k;const span=document.createElement('span');span.textContent=groups[k]??'';card.append(b,span);$('#testResults').append(card)});
   const fmt=$('#snFormat').value;$('#formatOutput').textContent=fmt?fmt.replace(/\[([A-Za-z_]\w*)\]/g,(_,k)=>groups[k]??`[${k}]`):'Isi format SN di atas untuk melihat preview.';
- }catch(e){$('#testStatus').textContent=e.message;$('#testStatus').className='status bad';$('#testResults').innerHTML='<div class="code">Periksa kembali pola Regex dan nama parameter.</div>'}
+ }catch(e){$('#testStatus').textContent=e.message;$('#testStatus').className='status bad';$('#testResults').innerHTML='<div class="code">Periksa kembali pola Regex dan nama parameter.</div>';$('#formatOutput').textContent=''}
 }
 $('#addCapture').onclick=()=>{segments.push(cap('parameter','\\S+'));render()};
 $('#addLiteral').onclick=()=>{segments.push(lit(''));render()};
 $('#addIgnore').onclick=()=>{segments.push(ign('.*?'));render()};
 $('#testRegex').onclick=test;
+$('#regexOutput').addEventListener('input',()=>{validateRegex();if($('#sample').value)test()});
 $('#sample').addEventListener('input',()=>{if($('#sample').value)test()});
 $('#snFormat').addEventListener('input',test);
-$('#copyRegex').onclick=()=>navigator.clipboard.writeText($('#regexOutput').textContent);
+$('#copyRegex').onclick=()=>navigator.clipboard.writeText($('#regexOutput').value);
 $('#copyFormat').onclick=()=>navigator.clipboard.writeText($('#snFormat').value);
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{setPreset(b.dataset.preset);if(b.dataset.preset==='pln'){$('#sample').value='ISI PLNP20 KE 01105437485, BERHASIL.SAL=500.000,HRG=20.000, SN=5072-7062-9352-4242-4990/WAHYU/R1/900VA/15,6 PLNREF:BFA97F32A7AF4461A730B0C5326ECE8D/RPTOKEN:17.572,00/PPN:0,0/PPJU:828,0/MATERAI:0,0;';$('#snFormat').value='[tkn]/[an]/[tarif]/[daya]VA/[kwh]';test()}});
 setPreset('sn');
